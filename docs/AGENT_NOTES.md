@@ -63,3 +63,13 @@ Netlify deployment configuration and import instructions were added. A live Netl
 The user supplied `benjis-logo.avif` and requested a private custom-dashboard tone. The original logo is included unchanged in the sidebar and quote documents, and the local server serves it as `image/avif`. Page titles, navigation, headings, form titles, notifications, and workspace labels now use Benji’s branding and operational wording. The public demo retains a discreet sample-data label; no access-control change is implied by the copy.
 
 The logo and dashboard layout were checked at desktop and phone widths. The mobile quote dialog also displayed the supplied logo successfully. Existing static-build and HTTP checks now verify logo inclusion and delivery.
+
+## Follow-up: developer attribution and client verification
+
+At the user’s request, the dashboard footer and quote documents now display Developed by Nishi Surti linked to the supplied LinkedIn profile. The live site at `https://benjis.netlify.app` was verified after deployment.
+
+The functional suite was expanded to 41 passing automated tests for both runtime modes. The live app received 41 browser checks: 40 passed directly and one console review passed with a recorded environment note. A hidden table label caused page-level overflow on phones; the scroll container was positioned to contain it, and all five live pages were retested without page-level overflow. Chrome quote printing and Save as PDF were exercised, and the resulting one-page PDF was reopened and visually inspected.
+
+The detailed report retains an unattributed MutationObserver message observed during embedded-browser printing. It was not reproduced during a fresh Chrome navigation check. This observation is documented rather than presented as a confirmed application bug or hidden from the testing record.
+
+Client functionality documentation, an editable Word guide, a PDF guide, and a detailed test report were prepared. The documentation clearly distinguishes the public browser demo from a production shared backend.
