@@ -30,8 +30,20 @@ let toastTimer;
 let submitting = false;
 const main = document.querySelector('#main');
 const modal = document.querySelector('#modal');
+const isBrowserDemo = document.documentElement.dataset.storage === 'browser';
+let demoApi;
+
+async function initializeDemo() {
+  const [{ createDemoApi }, response] = await Promise.all([import('./demo-store.js'), fetch('/demo-seed.json')]);
+  if (!response.ok) throw new Error('The demo sample data could not load. Refresh the page to try again.');
+  return createDemoApi({ seed: await response.json(), storage: localStorage });
+}
 
 async function api(path, body, method = 'POST') {
+  if (isBrowserDemo) {
+    demoApi ??= initializeDemo();
+    return (await demoApi)(path, body, method);
+  }
   const response = await fetch(`/api/${path}`, body === undefined ? {} : { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   const result = await response.json();
   if (!response.ok) throw new Error(result.error || 'Request failed.');
@@ -238,8 +250,9 @@ async function mutate(path, body, message, method = 'POST') {
 
 document.addEventListener('click', async event => {
   const target = event.target.closest('[data-action]');
-  if (!target || !state) return;
+  if (!target) return;
   const { action, id, filter, stage } = target.dataset;
+  if (!state && !['reset', 'confirm-reset', 'close-modal'].includes(action)) return;
   if (action === 'close-modal') return closeModal();
   if (action === 'new-lead') { if (modal.open) closeModal(); return leadForm(); }
   if (action === 'new-quote') { if (modal.open) closeModal(); return quoteForm(id); }
@@ -267,7 +280,7 @@ document.addEventListener('click', async event => {
     document.querySelector('#print-area').innerHTML = quoteDocument(state.quotes.find(q => q.id === id));
     window.print();
   }
-  if (action === 'reset') openModal('A fresh start?', 'This replaces all local demo records with the original fictional sample data.', `<div class="detail-body"><p>Your added leads, quotes, and service notes will be removed from this demo database.</p></div><div class="modal-footer">${button('Keep my work', 'close-modal', '', 'secondary')}${button('Reset sample data', 'confirm-reset')}</div>`);
+  if (action === 'reset') openModal('A fresh start?', isBrowserDemo ? 'This restores the fictional sample records in this browser.' : 'This replaces all local demo records with the original fictional sample data.', `<div class="detail-body"><p>Your added leads, quotes, and service notes will be removed from ${isBrowserDemo ? 'this browser’s demo workspace' : 'this demo database'}.</p></div><div class="modal-footer">${button('Keep my work', 'close-modal', '', 'secondary')}${button('Reset sample data', 'confirm-reset')}</div>`);
   if (action === 'confirm-reset') await mutate('demo/reset', {}, 'Sample data restored. Ready for a fresh walkthrough.');
 });
 
@@ -317,4 +330,4 @@ window.addEventListener('hashchange', () => { if (state) render(); });
 window.addEventListener('afterprint', () => { document.querySelector('#print-area').innerHTML = ''; });
 
 try { state = await api('state'); render(); }
-catch (error) { main.innerHTML = `<div class="empty-state"><h1>Your workspace couldn’t load.</h1><p>${escape(error.message)}</p><p>Check that the PlantOps server is running, then refresh this page.</p></div>`; }
+catch (error) { main.innerHTML = `<div class="empty-state"><h1>Your workspace couldn’t load.</h1><p>${escape(error.message)}</p><p>${isBrowserDemo ? 'Allow site storage and refresh. If saved data is damaged, use Reset demo below to restore the sample workspace.' : 'Check that the PlantOps server is running, then refresh this page.'}</p></div>`; }

@@ -45,6 +45,6 @@ Reload the page to demonstrate persistence.
 
 Show the repository’s test command and one domain test. Open `docs/AGENT_NOTES.md` and explain one correction you understand.
 
-“Codex generated the initial implementation. [Describe your actual follow-up change and review here.] The automated tests cover the main workflow and invalid inputs. The current version is a local, single-user demo. My next priorities would be authentication and technician permissions before public deployment.”
+“Codex generated the initial implementation. [Describe your actual follow-up change and review here.] The automated tests cover the main workflow and invalid inputs. The hosted demo saves a separate workspace in each visitor’s browser, and the local version uses SQLite. For shared production records, my next priorities would be authentication, technician permissions, and a hosted database.”
 
 Finish with the source link and walkthrough link once you have created them. Avoid claiming that an agent completed work you personally reviewed unless you actually performed that review.

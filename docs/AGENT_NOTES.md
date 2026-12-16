@@ -47,3 +47,13 @@ Print/PDF output was implemented but the native print dialog was not exercised. 
 - Link to your actual pull request:
 
 Keep the initial agent work distinguishable from your own contributions. A focused follow-up feature and an explainable review are more useful evidence than an exaggerated ownership claim.
+
+## Follow-up: public repository and Netlify demo
+
+At the user’s request, Codex made the repository public and added a static Netlify build. `npm run build` generates fictional seed records from a new in-memory database and publishes only the interface, shared validation code, and seed JSON. It never reads or exports the local SQLite database.
+
+The static build uses a separate browser-storage adapter. Each visitor can create leads, quote, accept, schedule, and complete visits without changing anyone else’s workspace. The UI labels the persistence boundary, and reset is available in the footer on narrow screens.
+
+Seven additional tests cover the browser workflow, isolation, validation, failed saves, date rebasing, corrupt-data recovery, and build contents. All 17 tests and syntax checks passed. The exact static output was also served locally without the Node API; the full lead-to-completed-visit workflow and persistence after reload were confirmed in the browser, with no captured browser warnings or errors.
+
+Netlify deployment configuration and import instructions were added. A live Netlify site was not created as part of this repository preparation.

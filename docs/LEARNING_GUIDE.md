@@ -25,7 +25,7 @@ Explain these questions in your own words:
 
 Give your agent this task:
 
-> Add an Edit details action to the customer dialog. Allow changes to contact name, email, address, and notes. Keep company, city, and sales stage outside this change. Reuse the current server validation patterns. Add a focused test that invalid input leaves the record unchanged and that a valid update persists. Run the existing tests. Summarize the changed files and any assumptions. Do not add dependencies.
+> Add an Edit details action to the customer dialog. Allow changes to contact name, email, address, and notes. Keep company, city, and sales stage outside this change. Support both the Node/SQLite API and the static browser-demo adapter, reusing the shared validation patterns. Add a focused test that invalid input leaves the record unchanged and that a valid update persists in both modes. Run the existing tests. Summarize the changed files and any assumptions. Do not add dependencies.
 
 Review before accepting:
 
@@ -51,4 +51,4 @@ Adapt this after doing the work:
 - Complete a small follow-up feature through a real reviewable change.
 - Describe your contribution and agent use accurately.
 
-The current local app is ready to explore. A public live demo still needs a hosting and access-control step; the README explains that boundary.
+The local SQLite app is ready to explore, and `npm run build` creates a static demo for Netlify. The hosted demo saves changes separately in each visitor’s browser. The README includes the deployment settings and explains the difference from a shared production backend.
