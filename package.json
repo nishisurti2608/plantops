@@ -1,0 +1,14 @@
+{
+  "name": "plantops-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An independent portfolio demo for office plant sales and field operations.",
+  "engines": { "node": ">=22.16.0" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "check": "node --check server.js && node --check lib/domain.js && node --check lib/store.js && node --check public/app.js"
+  }
+}

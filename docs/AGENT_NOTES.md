@@ -1,0 +1,49 @@
+# Initial agent build and review record
+
+Prepared by Codex during the initial build. This is a summary of work performed, not a fabricated prompt transcript or evidence of a human code review.
+
+## User request and scope
+
+The user supplied a contractor posting describing internal sales and operations software and asked for help creating a relevant portfolio project. The agreed conversation concept was a small office plant service app covering leads, quotes, scheduling, and technician notes.
+
+## What the agent implemented
+
+- A dependency-free Node.js server and SQLite database.
+- Validation and money calculations in a separate domain module.
+- Transactions connecting quote creation/acceptance to sales stages.
+- Responsive sales and service screens with fictional sample data.
+- Domain tests and API workflow tests.
+- Browser verification at desktop and phone widths.
+- Setup instructions, a walkthrough script, and review templates.
+
+## Concrete review findings and corrections
+
+1. **Malformed quote items.** Review identified that an item such as `null` would cause an unexpected property-access exception. The domain validator now rejects malformed entries explicitly. Unit and API tests cover that input.
+2. **UTF-8 request bodies.** The first request reader appended incoming chunks as strings, which could corrupt a multibyte character split between chunks. It now collects bytes and decodes the complete body once. A regression test sends Unicode text split within a character.
+3. **Contradictory sales state.** The store prevents a customer with an accepted quote from being moved out of Won. The workflow test checks this rule.
+4. **Separate charge frequencies.** Quote setup and monthly amounts are separate fields and are recalculated server-side. The unit test uses a non-round unit price to verify cent arithmetic.
+5. **Local calendar dates.** Today’s visits use the customer’s city. The date test covers an instant when Toronto is on the next day and Vancouver is not.
+
+## Verification actually completed
+
+- `npm test`: 10 tests passed, including the UTF-8 regression check.
+- `npm run check`: syntax checks passed.
+- Browser workflow: create fictional customer → create draft → accept → schedule → complete with care notes and replacement flag → reload and verify persistence.
+- City filtering, company search, and reset to original sample data.
+- Responsive checks at 1365 × 1000 and 390 × 844.
+- Browser console inspection after the workflow returned no captured warning or error messages.
+
+The first sandboxed attempt at integration tests was blocked from listening on localhost. The same tests passed when run with local-port access. This was an environment restriction, not an application test failure.
+
+Print/PDF output was implemented but the native print dialog was not exercised. No public hosting, authenticated permissions, real customer data, or external email was involved.
+
+## Your review section — complete this yourself
+
+- Agent tool and follow-up task you personally directed:
+- Acceptance criteria you gave it:
+- Files you read and understood:
+- A generated suggestion you changed or rejected, and why:
+- Commands and browser steps you personally ran:
+- Link to your actual pull request:
+
+Keep the initial agent work distinguishable from your own contributions. A focused follow-up feature and an explainable review are more useful evidence than an exaggerated ownership claim.
