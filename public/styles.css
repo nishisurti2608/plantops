@@ -27,6 +27,17 @@
   white-space:nowrap;
 }
 
+.developer-credit {
+  color:var(--green);
+  font-size:10px;
+  line-height:1.7;
+}
+
+.developer-credit:hover {
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
 * {
   box-sizing:border-box
 }
@@ -1099,6 +1110,7 @@ tbody tr:last-child td {
 
 .workspace-footer {
   display:flex;
+  flex-wrap:wrap;
   justify-content:space-between;
   align-items:center;
   padding:18px 40px;

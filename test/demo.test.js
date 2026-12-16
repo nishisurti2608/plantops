@@ -107,6 +107,8 @@ test('static build contains the browser app and fresh fictional data, without se
   const built = resolve(root, 'dist');
   assert.match(readFileSync(resolve(built, 'index.html'), 'utf8'), /data-storage="browser"/);
   assert.match(readFileSync(resolve(built, 'index.html'), 'utf8'), /saved only in this browser/);
+  assert.match(readFileSync(resolve(built, 'index.html'), 'utf8'), /Developed by Nishi Surti/);
+  assert.match(readFileSync(resolve(built, 'index.html'), 'utf8'), /href="https:\/\/www\.linkedin\.com\/in\/nishisurti\/"/);
   assert.equal(JSON.parse(readFileSync(resolve(built, 'demo-seed.json'), 'utf8')).leads.length, 8);
   for (const file of ['app.js', 'demo-store.js', 'styles.css', 'favicon.svg', 'benjis-logo.avif', 'lib/domain.js', '_headers']) assert.ok(existsSync(resolve(built, file)), file);
   for (const file of ['server.js', 'lib/store.js', 'data', '.git', '.env']) assert.equal(existsSync(resolve(built, file)), false, file);

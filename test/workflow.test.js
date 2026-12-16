@@ -83,7 +83,10 @@ test('serves the app, restricts file paths, and restores sample data', async t =
   const page = await fetch(base);
   assert.equal(page.status, 200);
   assert.match(page.headers.get('content-security-policy'), /script-src 'self'/);
-  assert.match(await page.text(), /Benji’s/);
+  const html = await page.text();
+  assert.match(html, /Benji’s/);
+  assert.match(html, /Developed by Nishi Surti/);
+  assert.match(html, /href="https:\/\/www\.linkedin\.com\/in\/nishisurti\/"/);
   const logo = await fetch(`${base}/benjis-logo.avif`);
   assert.equal(logo.status, 200);
   assert.equal(logo.headers.get('content-type'), 'image/avif');
