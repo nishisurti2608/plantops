@@ -145,11 +145,11 @@ button svg {
 
 .brand-logo {
   display:block;
-  width:168px;
+  width:136px;
   max-width:100%;
   height:auto;
-  border-radius:7px;
-  background:#e5e5e5
+  background:transparent;
+  filter:brightness(0) invert(1)
 }
 
 .brand-caption {
@@ -1895,10 +1895,10 @@ dialog::backdrop {
 
 .document-brand img {
   display:block;
-  width:144px;
-  height:54px;
+  width:124px;
+  height:auto;
   object-fit:contain;
-  border-radius:5px
+  background:transparent
 }
 
 .document-title {
@@ -2116,9 +2116,6 @@ dialog::backdrop {
   .sidebar {
     padding-left:14px;
     padding-right:14px
-  }
-  .brand {
-    font-size:29px
   }
   .topbar {
     padding:0 28px
@@ -2350,13 +2347,11 @@ dialog::backdrop {
     padding:18px 18px 11px
   }
   .brand {
-    font-size:28px;
     padding:0;
     width:max-content
   }
-  .brand-mark {
-    font-size:36px;
-    margin-right:8px
+  .brand-logo {
+    width:120px
   }
   .workspace-label,.sidebar-bottom {
     display:none
