@@ -57,3 +57,9 @@ The static build uses a separate browser-storage adapter. Each visitor can creat
 Seven additional tests cover the browser workflow, isolation, validation, failed saves, date rebasing, corrupt-data recovery, and build contents. All 17 tests and syntax checks passed. The exact static output was also served locally without the Node API; the full lead-to-completed-visit workflow and persistence after reload were confirmed in the browser, with no captured browser warnings or errors.
 
 Netlify deployment configuration and import instructions were added. A live Netlify site was not created as part of this repository preparation.
+
+## Follow-up: Benji’s team-workspace branding
+
+The user supplied `benjis-logo.avif` and requested a private custom-dashboard tone. The original logo is included unchanged in the sidebar and quote documents, and the local server serves it as `image/avif`. Page titles, navigation, headings, form titles, notifications, and workspace labels now use Benji’s branding and operational wording. The public demo retains a discreet sample-data label; no access-control change is implied by the copy.
+
+The logo and dashboard layout were checked at desktop and phone widths. The mobile quote dialog also displayed the supplied logo successfully. Existing static-build and HTTP checks now verify logo inclusion and delivery.

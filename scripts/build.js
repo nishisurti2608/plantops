@@ -17,8 +17,7 @@ finally { store.close(); }
 
 let html = await readFile(resolve(target, 'index.html'), 'utf8');
 html = html.replace('<html lang="en">', '<html lang="en" data-storage="browser">')
-  .replace('Demo workspace</span>', 'Browser demo</span>')
-  .replace('Independent portfolio project · All customer data is fictional', 'Fictional demo · Changes are saved only in this browser');
+  .replace('data-demo-description>Demo environment · Sample data', 'data-demo-description>Demo environment · Sample data saved only in this browser');
 await writeFile(resolve(target, 'index.html'), html);
 await writeFile(resolve(target, '_headers'), `/*
   X-Content-Type-Options: nosniff

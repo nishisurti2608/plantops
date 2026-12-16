@@ -136,28 +136,27 @@ button svg {
 
 .brand {
   display:flex;
-  align-items:center;
-  font-size:32px;
-  font-weight:600;
-  letter-spacing:-1.8px;
-  color:#f4f7e9;
-  padding:0 11px
+  flex-direction:column;
+  align-items:flex-start;
+  gap:12px;
+  padding:0 10px;
+  color:#f4f7e9
 }
 
-.brand-mark {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  color:#b9ce91;
-  font-size:47px;
-  line-height:1;
-  margin-right:10px;
-  margin-top:-7px;
-  font-family:Georgia,serif
+.brand-logo {
+  display:block;
+  width:168px;
+  max-width:100%;
+  height:auto;
+  border-radius:7px;
+  background:#e5e5e5
 }
 
-.brand-dot {
-  color:#b9ce91
+.brand-caption {
+  font-size:8px;
+  font-weight:500;
+  letter-spacing:2px;
+  color:#a7bba7
 }
 
 .workspace-label {
@@ -167,7 +166,7 @@ button svg {
   display:flex;
   justify-content:space-between;
   padding:0 13px;
-  margin:48px 0 18px
+  margin:31px 0 18px
 }
 
 .workspace-label span {
@@ -228,7 +227,7 @@ nav {
 
 .sidebar-bottom {
   margin-top:auto;
-  padding-top:45px
+  padding-top:25px
 }
 
 .sidebar-note {
@@ -1892,6 +1891,14 @@ dialog::backdrop {
 
 .document-brand span {
   color:#9aad70
+}
+
+.document-brand img {
+  display:block;
+  width:144px;
+  height:54px;
+  object-fit:contain;
+  border-radius:5px
 }
 
 .document-title {

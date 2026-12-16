@@ -7,7 +7,7 @@ import { createStore } from './lib/store.js';
 import { ValidationError } from './lib/domain.js';
 
 const root = dirname(fileURLToPath(import.meta.url));
-const contentTypes = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml' };
+const contentTypes = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.avif': 'image/avif' };
 
 export function createApp({ database = resolve(root, 'data/plantops.sqlite') } = {}) {
   if (database !== ':memory:') mkdirSync(dirname(database), { recursive: true });
@@ -48,7 +48,7 @@ export function createApp({ database = resolve(root, 'data/plantops.sqlite') } =
         return json(404, { error: 'Route not found.' });
       }
       if (req.method !== 'GET') return json(405, { error: 'Method not allowed.' });
-      const files = { '/': 'index.html', '/index.html': 'index.html', '/app.js': 'app.js', '/styles.css': 'styles.css', '/favicon.svg': 'favicon.svg' };
+      const files = { '/': 'index.html', '/index.html': 'index.html', '/app.js': 'app.js', '/styles.css': 'styles.css', '/favicon.svg': 'favicon.svg', '/benjis-logo.avif': 'benjis-logo.avif' };
       const file = files[url.pathname];
       if (!file) return json(404, { error: 'Page not found.' });
       const data = await readFile(resolve(root, 'public', file));

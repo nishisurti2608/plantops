@@ -1,6 +1,8 @@
-# PlantOps
+# Benji’s Team Dashboard · PlantOps
 
 A working portfolio demo for office plant sales and field operations. Follow a customer from a new lead through a quote, acceptance, a scheduled visit, and saved technician notes.
+
+The interface uses the user-supplied Benji’s logo and a custom team-workspace design, with operational wording across the dashboard, sales, scheduling, and service screens. A small sample-data label identifies the demonstration environment. Branding does not add authentication or change repository visibility.
 
 This is an independent project inspired by the responsibilities in a Benji’s job posting. It is not affiliated with Benji’s. Every customer, address, email, and price is fictional.
 
